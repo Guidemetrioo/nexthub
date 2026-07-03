@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NextHub Nexus | Neon Cyber Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-primary { box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+        .glow-secondary { box-shadow: 0 0 20px rgba(221, 183, 255, 0.3); }
+        .glow-tertiary { box-shadow: 0 0 20px rgba(76, 215, 246, 0.3); }
+        .glass-panel {
+            background: rgba(18, 19, 24, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .nebula-bg {
+            background: radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.05) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(111, 0, 190, 0.08) 0%, transparent 40%);
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        .animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+        
+        .terminal-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.2em;
+            background: currentColor;
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+            margin-left: 4px;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#009eb9",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed": "#acedff",
+                    "on-primary-fixed": "#07006c",
+                    "on-tertiary-container": "#002f38",
+                    "secondary-fixed": "#f0dbff",
+                    "on-surface": "#e3e1e9",
+                    "inverse-surface": "#e3e1e9",
+                    "outline": "#908fa0",
+                    "on-tertiary": "#003640",
+                    "on-secondary": "#490080",
+                    "tertiary": "#4cd7f6",
+                    "on-secondary-fixed": "#2c0051",
+                    "outline-variant": "#464554",
+                    "primary": "#6366f1",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "surface-tint": "#6366f1",
+                    "primary-container": "#4f46e5",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-container-high": "#292a2f",
+                    "inverse-primary": "#494bd6",
+                    "surface-bright": "#38393f",
+                    "on-tertiary-fixed": "#001f26",
+                    "on-error": "#690005",
+                    "background": "#121318",
+                    "on-background": "#e3e1e9",
+                    "primary-fixed-dim": "#818cf8",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#34343a",
+                    "surface-dim": "#121318",
+                    "secondary": "#ddb7ff",
+                    "on-surface-variant": "#c7c4d7",
+                    "on-tertiary-fixed-variant": "#004e5c",
+                    "secondary-container": "#6f00be",
+                    "on-primary-container": "#ffffff",
+                    "surface-variant": "#34343a",
+                    "surface-container": "#1e1f25",
+                    "inverse-on-surface": "#2f3036",
+                    "surface-container-lowest": "#0d0e13",
+                    "surface-container-low": "#1a1b21",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed-dim": "#4cd7f6",
+                    "surface": "#121318",
+                    "on-secondary-container": "#d6a9ff",
+                    "primary-fixed": "#e0e7ff",
+                    "secondary-fixed-dim": "#ddb7ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-max": "1200px",
+                    "unit": "8px",
+                    "section-desktop": "112px",
+                    "header-h": "80px",
+                    "section-mobile": "72px"
+            },
+            "fontFamily": {
+                    "badge-caps": ["Plus Jakarta Sans"],
+                    "headline-md-mobile": ["Outfit"],
+                    "headline-md": ["Outfit"],
+                    "display-lg": ["Outfit"],
+                    "display-lg-mobile": ["Outfit"],
+                    "body-base": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Outfit"],
+                    "label-caps": ["Outfit"],
+                    "body-bold": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "badge-caps": ["13px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-md": ["40px", {"lineHeight": "50px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg": ["52px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-base": ["16px", {"lineHeight": "25.6px", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["13px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "body-bold": ["16px", {"lineHeight": "25.6px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-base overflow-x-hidden nebula-bg">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full h-[80px] bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm flex justify-between items-center px-6 z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">hub</span>
+<h1 class="font-headline-md-mobile text-headline-md-mobile font-extrabold text-primary tracking-tight">NextHub Nexus</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary font-label-caps text-label-caps flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]">home</span> Home
+            </a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-caps text-label-caps flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]">explore</span> Explore
+            </a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-caps text-label-caps flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]">notifications</span> Alerts
+            </a>
+<div class="h-6 w-px bg-white/10"></div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary active:scale-95 transition-all">settings</button>
+<div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center text-primary font-bold border border-primary/30">
+                JD
+            </div>
+</nav>
+</header>
+<!-- Main Content -->
+<main class="pt-[112px] pb-[72px] px-6 max-w-[1400px] mx-auto min-h-screen">
+<!-- Welcome Terminal -->
+<section class="mb-12">
+<div class="glass-panel p-8 rounded-2xl relative overflow-hidden group">
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-primary/10 blur-[80px] group-hover:bg-primary/20 transition-all duration-700"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+<span class="ml-4 font-mono text-label-caps text-on-surface-variant opacity-60">nexus-terminal-v2.0.4</span>
+</div>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-4 text-white">
+                        System status: <span class="text-primary">Optimized</span><span class="terminal-cursor"></span>
+</h2>
+<p class="text-on-surface-variant max-w-2xl font-body-base">
+                        Welcome back, Developer. Your clusters are currently operating at 94% efficiency. 3 active deployments are awaiting review in the <span class="text-secondary font-body-bold">Staging</span> environment.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Bento Grid Stats -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-12">
+<!-- Performance Graph (Large) -->
+<div class="md:col-span-8 glass-panel p-6 rounded-2xl flex flex-col h-[400px]">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">analytics</span> Global Performance
+                        </h3>
+<p class="text-on-surface-variant text-sm">Real-time throughput metrics (TPS)</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 rounded-lg bg-surface-container-high text-xs font-label-caps text-primary border border-primary/20">LIVE</span>
+</div>
+</div>
+<div class="flex-grow flex items-end gap-1 px-2">
+<!-- Simple CSS bar graph -->
+<div class="flex-1 bg-primary/10 rounded-t-lg h-[40%] hover:bg-primary/30 transition-all"></div>
+<div class="flex-1 bg-primary/10 rounded-t-lg h-[65%] hover:bg-primary/30 transition-all"></div>
+<div class="flex-1 bg-primary/10 rounded-t-lg h-[50%] hover:bg-primary/30 transition-all"></div>
+<div class="flex-1 bg-primary/10 rounded-t-lg h-[85%] hover:bg-primary/30 transition-all"></div>
+<div class="flex-1 bg-primary/10 rounded-t-lg h-[60%] hover:bg-primary/30 transition-all"></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg h-[95%] hover:bg-primary/40 transition-all border-t-2 border-primary glow-primary"></div>
+<div class="flex-1 bg-primary/10 rounded-t-lg h-[75%] hover:bg-primary/30 transition-all"></div>
+<div class="flex-1 bg-primary/10 rounded-t-lg h-[45%] hover:bg-primary/30 transition-all"></div>
+<div class="flex-1 bg-primary/10 rounded-t-lg h-[80%] hover:bg-primary/30 transition-all"></div>
+<div class="flex-1 bg-primary/10 rounded-t-lg h-[55%] hover:bg-primary/30 transition-all"></div>
+</div>
+</div>
+<!-- Cluster Nodes (Small/Stacked) -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<div class="flex-1 glass-panel p-6 rounded-2xl flex flex-col justify-center border-l-4 border-primary">
+<span class="text-label-caps text-on-surface-variant mb-1">CPU UTILIZATION</span>
+<div class="flex items-end justify-between">
+<span class="font-display-lg-mobile text-display-lg-mobile text-primary">42.8%</span>
+<span class="material-symbols-outlined text-primary text-4xl">memory</span>
+</div>
+<div class="w-full bg-white/5 h-1 rounded-full mt-4 overflow-hidden">
+<div class="bg-primary h-full w-[42.8%] shadow-[0_0_8px_rgba(99,102,241,0.5)]"></div>
+</div>
+</div>
+<div class="flex-1 glass-panel p-6 rounded-2xl flex flex-col justify-center border-l-4 border-tertiary">
+<span class="text-label-caps text-on-surface-variant mb-1">MEMORY USAGE</span>
+<div class="flex items-end justify-between">
+<span class="font-display-lg-mobile text-display-lg-mobile text-tertiary">14.2 GB</span>
+<span class="material-symbols-outlined text-tertiary text-4xl">database</span>
+</div>
+<div class="w-full bg-white/5 h-1 rounded-full mt-4 overflow-hidden">
+<div class="bg-tertiary h-full w-[68%] shadow-[0_0_8px_rgba(76,215,246,0.5)]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Deployments & Cluster Map -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Projects List -->
+<div class="lg:col-span-2 space-y-4">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm text-white">Active Deployments</h3>
+<button class="bg-primary hover:bg-primary-container text-on-primary font-label-caps text-label-caps px-6 py-2.5 rounded-xl transition-all glow-primary active:scale-95">
+                        NEW DEPLOY
+                    </button>
+</div>
+<!-- Project Card 1 -->
+<div class="glass-panel p-5 rounded-2xl hover:bg-white/5 transition-all group flex items-center gap-6">
+<div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
+<span class="material-symbols-outlined text-3xl">terminal</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-bold text-body-bold text-white group-hover:text-primary transition-colors">Core-Engine-Alpha</h4>
+<p class="text-on-surface-variant text-sm">v4.2.1 • Last push 12m ago</p>
+</div>
+<div class="hidden md:flex gap-4 items-center">
+<div class="text-right">
+<div class="text-xs text-on-surface-variant font-label-caps">LATENCY</div>
+<div class="text-tertiary font-mono">24ms</div>
+</div>
+<div class="h-8 w-px bg-white/10"></div>
+<span class="px-3 py-1 rounded-full bg-primary/20 text-primary text-[11px] font-label-caps border border-primary/30">PRODUCTION</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white">more_vert</button>
+</div>
+<!-- Project Card 2 -->
+<div class="glass-panel p-5 rounded-2xl hover:bg-white/5 transition-all group flex items-center gap-6">
+<div class="w-14 h-14 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary border border-secondary/20">
+<span class="material-symbols-outlined text-3xl">dns</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-bold text-body-bold text-white group-hover:text-primary transition-colors">Global-Auth-Service</h4>
+<p class="text-on-surface-variant text-sm">v1.0.9 • Syncing nodes...</p>
+</div>
+<div class="hidden md:flex gap-4 items-center">
+<div class="text-right">
+<div class="text-xs text-on-surface-variant font-label-caps">LATENCY</div>
+<div class="text-tertiary font-mono">112ms</div>
+</div>
+<div class="h-8 w-px bg-white/10"></div>
+<span class="px-3 py-1 rounded-full bg-surface-variant text-on-surface-variant text-[11px] font-label-caps border border-white/5">STAGING</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white">more_vert</button>
+</div>
+<!-- Project Card 3 -->
+<div class="glass-panel p-5 rounded-2xl hover:bg-white/5 transition-all group flex items-center gap-6">
+<div class="w-14 h-14 rounded-xl bg-tertiary/10 flex items-center justify-center text-tertiary border border-tertiary/20">
+<span class="material-symbols-outlined text-3xl">lan</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-bold text-body-bold text-white group-hover:text-primary transition-colors">Data-Stream-Broker</h4>
+<p class="text-on-surface-variant text-sm">v2.1.0 • Idle</p>
+</div>
+<div class="hidden md:flex gap-4 items-center">
+<div class="text-right">
+<div class="text-xs text-on-surface-variant font-label-caps">LATENCY</div>
+<div class="text-on-surface-variant font-mono">--</div>
+</div>
+<div class="h-8 w-px bg-white/10"></div>
+<span class="px-3 py-1 rounded-full bg-surface-variant text-on-surface-variant text-[11px] font-label-caps border border-white/5">BACKUP</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white">more_vert</button>
+</div>
+</div>
+<!-- Cluster Health Column -->
+<div class="flex flex-col gap-6">
+<div class="glass-panel p-6 rounded-2xl relative overflow-hidden">
+<div class="absolute inset-0 z-0 opacity-20" style="background-image: radial-gradient(circle at 50% 50%, #6366f1, transparent 70%);"></div>
+<div class="relative z-10">
+<h3 class="font-headline-sm text-headline-sm text-white mb-6">Cluster Health</h3>
+<div class="space-y-6">
+<div class="flex justify-between items-center">
+<span class="flex items-center gap-3 text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_rgba(76,215,246,0.8)]"></span> US-EAST-1</span>
+<span class="text-white font-mono">OK</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="flex items-center gap-3 text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_rgba(76,215,246,0.8)]"></span> EU-WEST-2</span>
+<span class="text-white font-mono">OK</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="flex items-center gap-3 text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)]"></span> AP-SOUTH-1</span>
+<span class="text-amber-500 font-mono animate-pulse">WARM</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="flex items-center gap-3 text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_rgba(76,215,246,0.8)]"></span> SA-EAST-1</span>
+<span class="text-white font-mono">OK</span>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-white/5">
+<div class="w-full h-32 bg-cover bg-center rounded-xl opacity-60" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDmQRJ1XouLUmwIgEvzz_5dEY8Low5Jg4X5FlnLsPXBTZvnH54MbqwrwbmHTcbQ1kyk6kwmOCkZkw5QlGQev9temjqNTajruh7Xi1mfD2fLC75J-VIsqbJkdH1M3mrmHk8LrAXfE66fsKNItLkEN7Gs4tTbl7Wpf125WOCfxZNMjkk0urRPITJSAowctuPQDl9DbL_EEcSyrESThxTJVvThtaOO8hRbSJMCsudVXKdyfP8P9W7RE90dXw')"></div>
+</div>
+</div>
+</div>
+<!-- Quick AI Support Mockup -->
+<div class="glass-panel p-6 rounded-2xl bg-gradient-to-br from-surface-container to-primary/10">
+<h4 class="font-body-bold text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">smart_toy</span> Nexus AI Helper
+                    </h4>
+<div class="space-y-3">
+<div class="bg-white/5 p-3 rounded-lg rounded-tl-none border border-white/5">
+<p class="text-xs text-on-surface-variant">Detected anomalous traffic pattern in AP-SOUTH-1. Should I re-route 20% of traffic to US-EAST-1?</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-white/10 hover:bg-white/20 text-white text-[11px] font-label-caps py-2 rounded-lg transition-all border border-white/5">DISMISS</button>
+<button class="flex-1 bg-primary text-white text-[11px] font-label-caps py-2 rounded-lg transition-all glow-primary">OPTIMIZE NOW</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container/90 backdrop-blur-xl border-t border-white/5 shadow-2xl rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-primary/20 text-primary rounded-xl px-4 py-1.5 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-caps text-[10px] mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-caps text-[10px] mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] mt-1">Profile</span>
+</a>
+</nav>
+<!-- Scroll Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-gradient-to-r from-primary via-secondary to-tertiary z-[60] transition-all duration-100" id="scroll-progress" style="width: 0%"></div>
+<script>
+        // Scroll Progress logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("scroll-progress").style.width = scrolled + "%";
+        };
+
+        // Micro-interactions for bars
+        document.querySelectorAll('.flex-1.bg-primary\\/10').forEach(bar => {
+            bar.addEventListener('mouseenter', () => {
+                bar.style.opacity = '0.3';
+            });
+            bar.addEventListener('mouseleave', () => {
+                bar.style.opacity = '1';
+            });
+        });
+    </script>
+</body></html>

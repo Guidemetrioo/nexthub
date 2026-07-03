@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NextHub Nexus - Explore</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(16, 18, 26, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .nebula-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(105, 0, 179, 0.15) 0%, rgba(9, 10, 15, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            filter: blur(80px);
+        }
+        .core-spectrum-btn {
+            background: linear-gradient(135deg, #8083ff 0%, #6f00be 100%);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background-size: 200% 200%;
+        }
+        .core-spectrum-btn:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(128, 131, 255, 0.5);
+        }
+        .scroll-progress {
+            height: 4px;
+            background: linear-gradient(90deg, #c0c1ff, #6f00be);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            width: 0%;
+        }
+        body::-webkit-scrollbar {
+            width: 6px;
+        }
+        body::-webkit-scrollbar-track {
+            background: #0d0e13;
+        }
+        body::-webkit-scrollbar-thumb {
+            background: #34343a;
+            border-radius: 10px;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "outline-variant": "#464554",
+                "on-secondary-fixed": "#2c0051",
+                "on-error": "#690005",
+                "background": "#121318",
+                "inverse-surface": "#e3e1e9",
+                "error": "#ffb4ab",
+                "surface-container-lowest": "#0d0e13",
+                "tertiary-fixed": "#acedff",
+                "tertiary-container": "#009eb9",
+                "on-tertiary-container": "#002f38",
+                "tertiary-fixed-dim": "#4cd7f6",
+                "on-primary-fixed-variant": "#2f2ebe",
+                "secondary-container": "#6f00be",
+                "on-background": "#e3e1e9",
+                "surface-dim": "#121318",
+                "primary": "#c0c1ff",
+                "on-tertiary-fixed": "#001f26",
+                "on-primary-fixed": "#07006c",
+                "surface-container-low": "#1a1b21",
+                "on-secondary": "#490080",
+                "surface": "#121318",
+                "inverse-on-surface": "#2f3036",
+                "primary-container": "#8083ff",
+                "error-container": "#93000a",
+                "on-primary": "#1000a9",
+                "surface-tint": "#c0c1ff",
+                "surface-bright": "#38393f",
+                "on-surface-variant": "#c7c4d7",
+                "on-error-container": "#ffdad6",
+                "primary-fixed": "#e1e0ff",
+                "primary-fixed-dim": "#c0c1ff",
+                "surface-variant": "#34343a",
+                "inverse-primary": "#494bd6",
+                "surface-container": "#1e1f25",
+                "tertiary": "#4cd7f6",
+                "on-primary-container": "#0d0096",
+                "on-secondary-fixed-variant": "#6900b3",
+                "surface-container-high": "#292a2f",
+                "on-secondary-container": "#d6a9ff",
+                "secondary-fixed": "#f0dbff",
+                "secondary": "#ddb7ff",
+                "on-tertiary-fixed-variant": "#004e5c",
+                "on-tertiary": "#003640",
+                "on-surface": "#e3e1e9",
+                "surface-container-highest": "#34343a",
+                "secondary-fixed-dim": "#ddb7ff",
+                "outline": "#908fa0"
+              },
+              "fontFamily": {
+                "headline-md": ["Outfit"],
+                "display-lg": ["Outfit"],
+                "body-base": ["Plus Jakarta Sans"],
+                "label-caps": ["Outfit"],
+                "headline-sm": ["Outfit"],
+                "badge-caps": ["Plus Jakarta Sans"],
+                "headline-md-mobile": ["Outfit"],
+                "body-bold": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                "headline-md": ["40px", {"lineHeight": "50px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                "display-lg": ["52px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                "body-base": ["16px", {"lineHeight": "25.6px", "fontWeight": "400"}],
+                "label-caps": ["13px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                "headline-sm": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "badge-caps": ["13px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "headline-md-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                "body-bold": ["16px", {"lineHeight": "25.6px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-base overflow-x-hidden min-h-screen">
+<div class="scroll-progress" id="progressBar"></div>
+<!-- Background Effects -->
+<div class="nebula-glow top-[-100px] left-[-100px]"></div>
+<div class="nebula-glow bottom-[-200px] right-[-100px] opacity-50"></div>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full h-[80px] bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm z-50 flex justify-between items-center px-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">hub</span>
+<span class="font-headline-md-mobile text-headline-md-mobile font-extrabold text-primary tracking-tight">NextHub Nexus</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-label-caps text-label-caps text-primary" href="#">Explore</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Alerts</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Profile</a>
+</nav>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-2 rounded-full transition-colors active:scale-95">settings</button>
+</div>
+<button class="md:hidden material-symbols-outlined text-on-surface-variant">search</button>
+</header>
+<main class="max-w-[1200px] mx-auto px-6 pt-[100px] pb-[100px] md:pb-12">
+<!-- Search & Filter Header -->
+<section class="mb-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="flex-1 max-w-2xl">
+<h1 class="font-headline-md text-headline-md mb-4 text-primary">Explorar Tendências</h1>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-[#070709] border-none rounded-xl py-4 pl-12 pr-4 text-on-surface focus:ring-2 focus:ring-primary-container transition-all" placeholder="Buscar projetos, tecnologias ou desenvolvedores..." type="text"/>
+</div>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 md:pb-0">
+<button class="px-4 py-2 bg-secondary-container text-on-secondary-container rounded-lg font-badge-caps text-badge-caps whitespace-nowrap">Tudo</button>
+<button class="px-4 py-2 bg-surface-container hover:bg-surface-variant transition-colors rounded-lg font-badge-caps text-badge-caps text-on-surface-variant whitespace-nowrap">Open Source</button>
+<button class="px-4 py-2 bg-surface-container hover:bg-surface-variant transition-colors rounded-lg font-badge-caps text-badge-caps text-on-surface-variant whitespace-nowrap">IA & ML</button>
+<button class="px-4 py-2 bg-surface-container hover:bg-surface-variant transition-colors rounded-lg font-badge-caps text-badge-caps text-on-surface-variant whitespace-nowrap">Frontend</button>
+</div>
+</div>
+</section>
+<!-- Main Content Feed -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Trending Tech Feed -->
+<div class="lg:col-span-8 space-y-8">
+<h2 class="font-headline-sm text-headline-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+                    Tecnologias em Alta
+                </h2>
+<!-- Card 1: Featured Project -->
+<article class="glass-card rounded-[24px] overflow-hidden group hover:translate-y-[-4px] transition-all duration-300">
+<div class="relative h-[300px] w-full overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A cinematic, high-detail visualization of a futuristic city infrastructure powered by glowing fiber optic lines and neural network patterns. The aesthetic is deep-tech dark mode with vibrant neon purple and electric blue highlights. High contrast lighting creates a sense of immense scale and technical complexity, reflecting a premium developer-focused ecosystem." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCXO6T1D7PiGZRRnHoal6giofZ_DxmzRF7xlalvYovplzzwfN7GPyUCWbg979NbRE8dhJopzceutUyr0JPuxE9Hda2O6mY_Cv8TOmpgbrt9_ytUNhmYE3hDxetnlnovC5bhUqDs0tS7S_W-WVaed3Jl18pMk6ylgSGj3buM8ITFedhmE_aj9sRMJ8A-ViVCap8LOGlqo1Yj8mQ3N3uSR5VbnHSvRuYL0Xjq3dSqPxriw5pyxvSbYSodlg')">
+</div>
+<div class="absolute top-4 left-4 z-20 flex gap-2">
+<span class="bg-primary-container/90 backdrop-blur-md text-on-primary-container px-3 py-1 rounded-full text-[12px] font-bold uppercase tracking-wider">Destaque</span>
+</div>
+</div>
+<div class="p-8 relative -mt-16 z-20">
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-md text-[11px] font-bold">REACT</span>
+<span class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-md text-[11px] font-bold">TYPESCRIPT</span>
+<span class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-md text-[11px] font-bold">WEBGL</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2 group-hover:text-primary transition-colors">Nexus Engine v2.0</h3>
+<p class="text-on-surface-variant font-body-base mb-6 line-clamp-2">Uma engine de renderização distribuída construída para visualização de dados massivos em tempo real. Performance escalável com arquitetura serverless.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border border-primary/30 p-0.5">
+<div class="w-full h-full rounded-full bg-cover bg-center" data-alt="Professional headshot of a software architect, a man in his 30s with short hair and glasses, looking confident and smiling slightly. The background is a blurred office environment with soft tech lighting, maintaining a high-end corporate aesthetic in deep-void colors." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD5yMEVb9wD6BLTKnzb4PxvNxxUqxqmiBtvjnSRj5rcPLJ85T9XgwD3m588yEGJ05NhGjMvKGsc_-Wb2TQNMIHM55YheikN1WCZFRsnCJpeG50wD-Z5atYRmEHOTYCd8B4zYi6RXaHb0bAYv7yVCw5rayplniqvrb42Oqet6mgjLvUTmBpzOVUDN0VzO4kRSaYmkR62xRqfi_DuvN5BJrgWt-x1IC4TEad7Jwa596PfOPS_hDwDQMsgOw')"></div>
+</div>
+<div>
+<span class="block font-body-bold text-on-surface text-sm">Ricardo Silva</span>
+<span class="block text-on-surface-variant text-[12px]">Senior Architect @ CloudScale</span>
+</div>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">favorite</button>
+</div>
+</div>
+</article>
+<!-- Bento Grid for Smaller Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Project Card 2 -->
+<article class="glass-card rounded-[24px] p-6 hover:translate-y-[-4px] transition-all">
+<div class="h-40 rounded-xl mb-4 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="A stylized digital representation of abstract code blocks and data streams flowing in 3D space. The visual style uses glow purple and deep void black colors with fine glowing lines connecting nodes. The lighting is moody and technical, emphasizing a high-performance software environment." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDO3NnfbfTKyG92AAAUEXaVXcse9GZDxflB3rZF6gQ2cqc8c3So0DPLa5_jTC-GZXoknn-cFoRc_PqM3yrEI_caOgDrqyTZ3Q3w14atzztsiKn0MZUqFGMAUwymbQw17S_quEegABm_n22ARW58cB0IkOjNgTq-a1CQjQBijjxhgZufKHhs3yb0SYkyJ3u2VkhgoTcoA49hUL9Dmfy6FgWHpmFj7QHg7aKXMj78OVviWxRJVv_c-4CXCQ')"></div>
+</div>
+<div class="flex gap-2 mb-3">
+<span class="text-tertiary font-bold text-[10px] tracking-widest uppercase">Open Source</span>
+</div>
+<h4 class="font-body-bold text-lg mb-2">Quantum Form Kit</h4>
+<p class="text-sm text-on-surface-variant mb-4">Biblioteca de componentes acessíveis e ultra-performáticos para formulários complexos.</p>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-cover bg-center" data-alt="Close up portrait of a female developer, looking focused and professional. Soft ambient light from computer screens illuminates her face with a subtle blue tint. The aesthetic matches the tech-heavy dark mode theme." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPrkUgEKiaepokq7VGOZYbsMqCUdiMhra4hs5HBfz-LC5dsURKbZwYQvx14mJ5p6hYfOM22CO301eRMW_77NCsodBi6X1P7aH0VdWooGU9EmVlB83Aqk7s98bStLDVLB1RgA2CiTNEYuGG0j1YHVjPZAW6i3YUxEsXRnyR4Zq5oxK-hvwN9tNQgb2Lwj-WYkeqR5ugYu9YcY5Graizd7Hc9vNzEqpmtt1WPLJKN4ZFv7R21WYUKHZUVA')"></div>
+<span class="text-xs text-on-surface-variant">Beatriz Costa</span>
+</div>
+</article>
+<!-- Project Card 3 -->
+<article class="glass-card rounded-[24px] p-6 hover:translate-y-[-4px] transition-all">
+<div class="h-40 rounded-xl mb-4 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="High-tech data visualization showing multi-colored growth bars and line graphs in a dark 3D dashboard interface. The colors include vibrant orange and purple against a deep slab dark background. The atmosphere is energetic and analytical, representing growth and scale." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuALkV9SXEz9ihYCOZufJyNSokzEFbnNwC7lQn94SzO6lsdtzSrM-uVAPuRSgzjbM4ARm_hd-jVFFnJ2taFhHfvzwWF1wDY8M3nES4_Yk1qZFjn0Yx0njUxrGRimzfj0pKAYtp-baY5h6W9akpR8AHf9jJq3viuE3mwgOueqgHE9SFBPQEeAxxXYX8LLud2uB4oEFJoswAqapDXrB_pyhMJ6smO8ddLMfWZfdilmUTMNi2jmYbvgw7-Alg')"></div>
+</div>
+<div class="flex gap-2 mb-3">
+<span class="text-primary font-bold text-[10px] tracking-widest uppercase">Machine Learning</span>
+</div>
+<h4 class="font-body-bold text-lg mb-2">Predictive Core API</h4>
+<p class="text-sm text-on-surface-variant mb-4">Implementação de algoritmos de predição de demanda integrados a sistemas legados.</p>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-cover bg-center" data-alt="A portrait of a male data scientist in a modern tech workspace. The lighting is sophisticated, with soft purple glows reflecting on glass surfaces. He wears a neutral expression, conveying intelligence and precision." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAX4cItEAhopZn_AUALheSP5SyH79IQ5usk5baYgpHFowQdhkMBYa4a8lTecoqMWK8Lwr5dFzSBT5ri92giHwsNC7mAlXhgLV9OnP7cRCfyP-MQ4l-QEzBK8Mx1-d2_3EBAfPK6UBioQ6gXhn_FiWpOyj4v_zQu0jpEqg8bZAkBJOmphTtz51C3AovO7WHrUhfi66ZKFRxC0u69qUvocRhqndBbrLqUsPgBysU2UYShA3tKq1xwzYXA7g')"></div>
+<span class="text-xs text-on-surface-variant">Marcos Oliveira</span>
+</div>
+</article>
+</div>
+</div>
+<!-- Sidebar: New Connections -->
+<aside class="lg:col-span-4 space-y-8">
+<div class="glass-card rounded-[24px] p-8 sticky top-[100px]">
+<h2 class="font-headline-sm text-headline-sm-mobile mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">group_add</span>
+                        Novas Conexões
+                    </h2>
+<div class="space-y-6">
+<!-- Connection 1 -->
+<div class="flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-cover bg-center" data-alt="A vibrant professional avatar of a creative technologist, bright lighting and a clean background. The individual has a modern style, and the image is crisp and high-resolution, fitting the premium tech aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCyVvCyY7cczuIfGwsKIbYaYnnvKCv7r5sAJcE0nIclL8zhiOKdUho503Vor7JpPIIkXHZa2VNXhmx2qW8GhKv6bYry4TRCYIR9iJS4BHkaOavWeMHKMHlqpvM8IDOmhx6YUIo5RvXH399-Z5CWQ2C54solN0NJTlfhrSUXH_mzXXT0gy2_T2AcAU8zk7JcYxMt6X2pSsCKAzH7s7zvHJqNIjMVrZLaxvNdJtPreAX1ggK2vnWJzGKPqQ')"></div>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-background rounded-full"></div>
+</div>
+<div>
+<span class="block font-body-bold text-sm">Ana Paula Melo</span>
+<span class="block text-xs text-on-surface-variant">DevOps Engineer @ TechX</span>
+</div>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 hover:bg-primary/20 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-sm">person_add</span>
+</button>
+</div>
+<!-- Connection 2 -->
+<div class="flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-cover bg-center" data-alt="A high-end professional avatar of a senior backend developer. The man is wearing a dark hoodie, looking professional with soft-box lighting that highlights his features against a deep, dark gray background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDmDKRuj4CQeWsyb62wOe2L5h0hSdgj9up0bx37YHIsUYBgxm5XS5_iKgcgeA0uzEUhz22K9IJusw-tVbyqqWFBDuFMqNT1awBMncx49_Omcqo9bgUzQBZq7zYoHVE1wWo6WoXC2yq2NuJpKCWHmvQuqs7T-2uvAuWX-6sosnmiW7mwN1huhDM2eFyfedMdF63lVlZQG1R2dunXGC67zkEy6f7JvKccg_ulu3FzVexZ1DR4qGxWyOdkeA')"></div>
+<div>
+<span class="block font-body-bold text-sm">Gustavo Lima</span>
+<span class="block text-xs text-on-surface-variant">Fullstack Developer</span>
+</div>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 hover:bg-primary/20 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-sm">person_add</span>
+</button>
+</div>
+<!-- Connection 3 -->
+<div class="flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-cover bg-center" data-alt="Portrait of a young tech innovator with a bright and energetic expression. Warm lighting creates a friendly and inviting feel. The image has high clarity and professional composition suitable for a social networking interface." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB8sUiOw1Qa7qcFuf2wC2hdxfUn8kDu6S0seLAKJvMkQRuGMKswsk9ysVzhcq4F7WyMfCkhuO1-FykQycX9gBOHqVOCdzGrocYmugvAlR_hGWMmnX1LSv1RwbqWu8FSiDMYm7uYJsXdv2DA4ylmuuOKai3bnL9Evbna9hy-pYDY4RzoqcYc_6a3Ceqj3GSkMq2DSO2lb-k04WU91GL7nCVdybb8F98JpHHHibly1F7iXgOm2fcpqvvGow')"></div>
+<div>
+<span class="block font-body-bold text-sm">Carla Souza</span>
+<span class="block text-xs text-on-surface-variant">UX Designer @ DesignLab</span>
+</div>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 hover:bg-primary/20 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-sm">person_add</span>
+</button>
+</div>
+</div>
+<button class="w-full mt-8 py-3 rounded-xl border border-white/10 hover:bg-white/5 transition-colors font-badge-caps text-badge-caps">Ver todos os membros</button>
+<div class="mt-8 p-6 bg-primary-container/10 rounded-2xl border border-primary/20">
+<h4 class="font-body-bold text-primary mb-2">Complete seu Perfil</h4>
+<p class="text-xs text-on-surface-variant mb-4">Aumente sua visibilidade em 40% adicionando suas principais habilidades.</p>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="w-[75%] h-full bg-primary"></div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container/90 dark:bg-surface-container/90 backdrop-blur-xl border-t border-white/5 shadow-2xl rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1.5 active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-caps text-[10px] mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-caps text-[10px] mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] mt-1">Profile</span>
+</a>
+</nav>
+<!-- Contextual FAB -->
+<button class="fixed right-6 bottom-24 md:bottom-8 w-14 h-14 core-spectrum-btn rounded-full shadow-2xl flex items-center justify-center text-white z-40 group">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">add</span>
+</button>
+<script>
+        // Scroll Progress logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        };
+
+        // Subtle parallax/interaction for glow
+        document.addEventListener('mousemove', (e) => {
+            const glows = document.querySelectorAll('.nebula-glow');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            glows.forEach((glow, index) => {
+                const speed = index === 0 ? 30 : 15;
+                glow.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body></html>

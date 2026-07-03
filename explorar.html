@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NextHub Nexus | Explore</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#4cd7f6",
+                    "on-tertiary-container": "#002f38",
+                    "on-surface-variant": "#c7c4d7",
+                    "surface-container-low": "#1a1b21",
+                    "on-secondary-container": "#d6a9ff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "on-background": "#e3e1e9",
+                    "surface-container-lowest": "#0d0e13",
+                    "tertiary-container": "#009eb9",
+                    "on-tertiary-fixed": "#001f26",
+                    "surface-variant": "#34343a",
+                    "surface-tint": "#c0c1ff",
+                    "primary": "#c0c1ff",
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "on-secondary-fixed": "#2c0051",
+                    "error": "#ffb4ab",
+                    "outline": "#908fa0",
+                    "secondary-fixed": "#f0dbff",
+                    "surface-container-highest": "#34343a",
+                    "outline-variant": "#464554",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "surface-container-high": "#292a2f",
+                    "surface-bright": "#38393f",
+                    "primary-container": "#8083ff",
+                    "on-primary-fixed": "#07006c",
+                    "on-primary": "#1000a9",
+                    "on-error": "#690005",
+                    "inverse-on-surface": "#2f3036",
+                    "tertiary-fixed": "#acedff",
+                    "on-error-container": "#ffdad6",
+                    "background": "#121318",
+                    "inverse-surface": "#e3e1e9",
+                    "error-container": "#93000a",
+                    "on-tertiary": "#003640",
+                    "surface-container": "#1e1f25",
+                    "on-primary-container": "#0d0096",
+                    "surface": "#121318",
+                    "tertiary": "#4cd7f6",
+                    "inverse-primary": "#494bd6",
+                    "on-tertiary-fixed-variant": "#004e5c",
+                    "secondary-container": "#6f00be",
+                    "surface-dim": "#121318",
+                    "on-secondary": "#490080",
+                    "secondary-fixed-dim": "#ddb7ff",
+                    "on-surface": "#e3e1e9",
+                    "secondary": "#ddb7ff",
+                    "primary-fixed": "#e1e0ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-mobile": "72px",
+                    "section-desktop": "112px",
+                    "gutter": "24px",
+                    "header-h": "80px",
+                    "unit": "8px",
+                    "container-max": "1200px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Outfit"],
+                    "headline-md": ["Outfit"],
+                    "body-base": ["Plus Jakarta Sans"],
+                    "badge-caps": ["Plus Jakarta Sans"],
+                    "body-bold": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Outfit"],
+                    "headline-md-mobile": ["Outfit"],
+                    "display-lg-mobile": ["Outfit"],
+                    "display-lg": ["Outfit"]
+            },
+            "fontSize": {
+                    "label-caps": ["13px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-md": ["40px", {"lineHeight": "50px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-base": ["16px", {"lineHeight": "25.6px", "fontWeight": "400"}],
+                    "badge-caps": ["13px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-bold": ["16px", {"lineHeight": "25.6px", "fontWeight": "600"}],
+                    "headline-sm": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg": ["52px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0d0e13;
+            color: #e3e1e9;
+            overflow-x: hidden;
+        }
+        .nebula-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(192, 193, 255, 0.12) 0%, rgba(76, 215, 246, 0.05) 50%, transparent 100%);
+            filter: blur(80px);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .glass-panel {
+            background: rgba(26, 27, 33, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(192, 193, 255, 0.1);
+        }
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #c0c1ff, #4cd7f6);
+            z-index: 100;
+            width: 0%;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .nexus-glow {
+            box-shadow: 0 0 30px rgba(192, 193, 255, 0.15);
+        }
+        .text-glow-primary {
+            text-shadow: 0 0 10px rgba(192, 193, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="font-body-base">
+<div class="scroll-progress" id="scroll-bar"></div>
+<div class="nebula-glow top-[-200px] left-[-200px]"></div>
+<div class="nebula-glow bottom-[-200px] right-[-200px]"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full h-[80px] bg-surface-container-lowest/80 backdrop-blur-xl border-b border-white/5 shadow-sm flex justify-between items-center px-6 z-50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-3xl">hub</span>
+<h1 class="font-headline-md-mobile text-headline-md-mobile font-extrabold text-primary tracking-tight">NextHub Nexus</h1>
+</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps" href="#">Home</a>
+<a class="text-primary transition-colors font-label-caps text-label-caps border-b-2 border-primary pb-1" href="#">Explore</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps" href="#">Alerts</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps" href="#">Profile</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-white/5 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<button class="p-2 hover:bg-white/5 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+</div>
+</header>
+<main class="pt-header-h pb-24 max-w-container-max mx-auto px-gutter">
+<!-- Search & Filter Section -->
+<section class="mt-12 mb-16">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="relative w-full md:w-[480px]">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all text-on-surface" placeholder="Search technologies, repositories, or frameworks..." type="text"/>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="px-5 py-2.5 rounded-full bg-primary-container text-on-primary-container font-label-caps text-label-caps active:scale-95 transition-transform">All Systems</button>
+<button class="px-5 py-2.5 rounded-full glass-panel hover:bg-white/10 text-on-surface-variant font-label-caps text-label-caps active:scale-95 transition-transform">AI &amp; ML</button>
+<button class="px-5 py-2.5 rounded-full glass-panel hover:bg-white/10 text-on-surface-variant font-label-caps text-label-caps active:scale-95 transition-transform">Infrastructure</button>
+<button class="px-5 py-2.5 rounded-full glass-panel hover:bg-white/10 text-on-surface-variant font-label-caps text-label-caps active:scale-95 transition-transform">Quantum Computing</button>
+</div>
+</div>
+</section>
+<!-- Featured Highlight -->
+<section class="mb-section-desktop">
+<div class="relative group overflow-hidden rounded-[24px] glass-panel p-1">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-tertiary/10 opacity-50"></div>
+<div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-surface-container-lowest/90 p-8 md:p-12 rounded-[22px] nexus-glow border border-outline-variant/20">
+<div class="lg:col-span-7 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-badge-caps text-badge-caps uppercase">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                            Trending Featured
+                        </div>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface leading-tight text-glow-primary">Nexus Engine v2.0</h2>
+<p class="text-on-surface-variant font-body-base max-w-[540px]">
+                            The next evolution of asynchronous node-clustering architectures. Optimized for high-frequency data streams and real-time visualization at planetary scale.
+                        </p>
+<div class="flex items-center gap-4 pt-4">
+<button class="bg-gradient-to-r from-primary to-primary-container hover:shadow-[0_0_25px_rgba(192,193,255,0.4)] active:scale-95 transition-all text-on-primary font-body-bold px-8 py-4 rounded-xl">
+                                Initialize Engine
+                            </button>
+<button class="glass-panel text-on-surface hover:bg-white/5 font-body-bold px-8 py-4 rounded-xl transition-all">
+                                Documentation
+                            </button>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="aspect-square w-full rounded-2xl overflow-hidden glass-panel relative group-hover:scale-[1.01] transition-transform duration-500">
+<img class="w-full h-full object-cover opacity-80 mix-blend-screen" data-alt="A cinematic, high-detail macro shot of a glowing processor core, glowing with electric purple and cyan neon circuitry." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_OhA3x9jRamtRCHeyMQsgiW2xli5bT3ZiBao9JKpgEFtknEPFAIPIIhQbWViCCvz6o0_ssB9AnKhYzx3CQuO4RME5e20I2_A1dYSOhHXMRLNZKG0ph8HEUHK_TZKTncxVO8iPU1LANvjZX8QiFKNg3Q-skYy2Ic6mXjVn3fBvlckSqk9mYBkWxWwWn8Pev22yKWBaBdviIe_jSjBP8w5VE4NpNX5GLqGinLGAgvQmXRlSHl5tHDWFxw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Trending Projects -->
+<section class="mb-section-desktop">
+<div class="flex items-end justify-between mb-8">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">High-Velocity Repositories</h3>
+<p class="text-on-surface-variant font-body-base">Tracking 1,248 active signals across the multiverse.</p>
+</div>
+<a class="text-primary font-label-caps text-label-caps flex items-center gap-2 hover:underline transition-all" href="#">
+                    View Full Feed <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Bento Item 1: Large Card -->
+<div class="md:col-span-2 md:row-span-2 glass-panel rounded-[24px] p-8 flex flex-col group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-12">
+<span class="material-symbols-outlined text-4xl text-tertiary">schema</span>
+<div class="flex gap-2">
+<div class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-on-surface-variant font-badge-caps text-badge-caps">GITHUB</div>
+</div>
+</div>
+<div class="mt-auto">
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-4">Core-Sync Protocol</h4>
+<p class="text-on-surface-variant font-body-base mb-6">Ultra-low latency synchronization for decentralized mesh networks. Supporting 40k+ concurrent nodes.</p>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">star</span>
+<span class="text-on-surface font-body-bold">12.4k</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">fork_left</span>
+<span class="text-on-surface font-body-bold">842</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Item 2: Vertical Image Card -->
+<div class="md:col-span-1 lg:col-span-1 glass-panel rounded-[24px] overflow-hidden group hover:translate-y-[-4px] transition-all duration-300">
+<div class="h-48 w-full relative">
+<img class="w-full h-full object-cover" data-alt="A stylized digital visualization of a neural network with neon connecting lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfyCnzvL2U5E-0bjdFYSqurW-xLmReljt3GST7UMy4JXYFmoCHF9ozu-GcLWV_JhposHHDSqPy6yM87EIbKsor892Bf19U9MTBKHilGYDjRF-OxFpgbsV5ssaYvqbR61hN98Q6gM20oc3Rq9BycmHxyqyNE9Skma4eRwu_kL98hiv9tNfXPE-3ZpPEhjIuF2Hs9qvDxhEfGPS3PJ79Q2oulDD0iiiKKbq8XHmnCVopi16UIbKtVDC3zw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+</div>
+<div class="p-6">
+<h4 class="font-body-bold text-on-surface mb-2">Amber AI Core</h4>
+<p class="text-on-surface-variant text-[14px] line-clamp-2">Self-healing LLM infrastructure for critical enterprise deployments.</p>
+</div>
+</div>
+<!-- Bento Item 3: Stat Card -->
+<div class="md:col-span-1 lg:col-span-1 glass-panel rounded-[24px] p-6 group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-xl bg-tertiary/10 border border-tertiary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">rocket_launch</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface">Velo-Drive</span>
+</div>
+<div class="space-y-4">
+<div class="h-[4px] w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[85%] shadow-[0_0_8px_rgba(76,215,246,0.6)]"></div>
+</div>
+<p class="text-[12px] text-on-surface-variant uppercase tracking-widest font-badge-caps">Deployment Velocity</p>
+<h5 class="text-3xl font-headline-sm text-tertiary">+112%</h5>
+</div>
+</div>
+<!-- Bento Item 4: Wide List Card -->
+<div class="md:col-span-2 lg:col-span-2 glass-panel rounded-[24px] p-8 group hover:translate-y-[-4px] transition-all duration-300">
+<h4 class="font-body-bold text-on-surface mb-6">Live Network Pulse</h4>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/5 hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-4">
+<span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_rgba(76,215,246,0.8)]"></span>
+<span class="font-body-base text-on-surface">Hyperion-9 Alpha</span>
+</div>
+<span class="text-tertiary text-sm font-badge-caps">STABLE</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/5 hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-4">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed shadow-[0_0_8px_rgba(221,183,255,0.8)]"></span>
+<span class="font-body-base text-on-surface">ShadowOS Kernal</span>
+</div>
+<span class="text-secondary-fixed text-sm font-badge-caps">BUILDING</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/5 hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-4">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(192,193,255,1)]"></span>
+<span class="font-body-base text-on-surface">Quantum Ledger</span>
+</div>
+<span class="text-primary text-sm font-badge-caps">LIVE NOW</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="mt-section-desktop">
+<div class="relative glass-panel rounded-[32px] p-12 overflow-hidden flex flex-col md:flex-row items-center justify-between">
+<div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 blur-[100px] pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-tertiary/10 blur-[80px] pointer-events-none"></div>
+<div class="relative z-10 space-y-4 text-center md:text-left">
+<h2 class="font-headline-md text-headline-md text-on-surface text-glow-primary">Expand the Nexus.</h2>
+<p class="text-on-surface-variant font-body-base max-w-md">Connect your local nodes to the global infrastructure and start visualizing your impact.</p>
+</div>
+<div class="relative z-10 mt-8 md:mt-0 flex gap-4">
+<button class="bg-primary text-on-primary font-body-bold px-10 py-4 rounded-xl hover:shadow-[0_0_20px_rgba(192,193,255,0.4)] transition-all active:scale-95">Create Entry</button>
+<button class="glass-panel text-on-surface font-body-bold px-10 py-4 rounded-xl hover:bg-white/10 transition-all active:scale-95">Learn More</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Visible on Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container/90 backdrop-blur-xl border-t border-white/5 shadow-2xl rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:text-primary transition-all active:scale-90">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1.5 active:scale-90">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-caps text-label-caps">Explore</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:text-primary transition-all active:scale-90">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-caps text-label-caps">Alerts</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:text-primary transition-all active:scale-90">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</div>
+</nav>
+<script>
+        // Scroll Progress indicator
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("scroll-bar").style.width = scrolled + "%";
+        };
+
+        // Subtle parallax/glow follow
+        document.addEventListener('mousemove', (e) => {
+            const glows = document.querySelectorAll('.nebula-glow');
+            if (glows.length > 0) {
+                const x = e.clientX;
+                const y = e.clientY;
+                glows[0].style.transform = `translate(${x * 0.03}px, ${y * 0.03}px)`;
+            }
+        });
+
+        // Search Focus interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        if (searchInput) {
+            searchInput.addEventListener('focus', () => {
+                searchInput.parentElement.classList.add('scale-[1.02]', 'ring-1', 'ring-primary/30');
+            });
+            searchInput.addEventListener('blur', () => {
+                searchInput.parentElement.classList.remove('scale-[1.02]', 'ring-1', 'ring-primary/30');
+            });
+        }
+    </script>
+</body></html>

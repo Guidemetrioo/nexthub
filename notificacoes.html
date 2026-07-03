@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NextHub Nexus | Notifications</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --nebula-glow: radial-gradient(circle at 50% 50%, rgba(192, 193, 255, 0.08) 0%, transparent 70%);
+        }
+        body {
+            background-color: #121318;
+            background-image: var(--nebula-glow);
+            background-attachment: fixed;
+            color: #e3e1e9;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(30, 31, 37, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .cyber-border {
+            position: relative;
+        }
+        .cyber-border::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(to right, transparent, rgba(192, 193, 255, 0.2), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .glow-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; filter: drop-shadow(0 0 2px rgba(192, 193, 255, 0.5)); }
+            50% { opacity: .7; filter: drop-shadow(0 0 8px rgba(192, 193, 255, 0.8)); }
+        }
+        .scroll-progress {
+            height: 4px;
+            background: linear-gradient(90deg, #c0c1ff, #ddb7ff, #4cd7f6);
+            width: 0%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+        .notification-card:hover {
+            transform: translateY(-2px);
+            background: rgba(30, 31, 37, 0.9);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#009eb9",
+                      "on-error-container": "#ffdad6",
+                      "tertiary-fixed": "#acedff",
+                      "on-primary-fixed": "#07006c",
+                      "on-tertiary-container": "#002f38",
+                      "secondary-fixed": "#f0dbff",
+                      "on-surface": "#e3e1e9",
+                      "inverse-surface": "#e3e1e9",
+                      "outline": "#908fa0",
+                      "on-tertiary": "#003640",
+                      "on-secondary": "#490080",
+                      "tertiary": "#4cd7f6",
+                      "on-secondary-fixed": "#2c0051",
+                      "outline-variant": "#464554",
+                      "primary": "#c0c1ff",
+                      "error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#6900b3",
+                      "surface-tint": "#c0c1ff",
+                      "primary-container": "#8083ff",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "surface-container-high": "#292a2f",
+                      "inverse-primary": "#494bd6",
+                      "surface-bright": "#38393f",
+                      "on-tertiary-fixed": "#001f26",
+                      "on-error": "#690005",
+                      "background": "#121318",
+                      "on-background": "#e3e1e9",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "on-primary": "#1000a9",
+                      "surface-container-highest": "#34343a",
+                      "surface-dim": "#121318",
+                      "secondary": "#ddb7ff",
+                      "on-surface-variant": "#c7c4d7",
+                      "on-tertiary-fixed-variant": "#004e5c",
+                      "secondary-container": "#6f00be",
+                      "on-primary-container": "#0d0096",
+                      "surface-variant": "#34343a",
+                      "surface-container": "#1e1f25",
+                      "inverse-on-surface": "#2f3036",
+                      "surface-container-lowest": "#0d0e13",
+                      "surface-container-low": "#1a1b21",
+                      "error": "#ffb4ab",
+                      "tertiary-fixed-dim": "#4cd7f6",
+                      "surface": "#121318",
+                      "on-secondary-container": "#d6a9ff",
+                      "primary-fixed": "#e1e0ff",
+                      "secondary-fixed-dim": "#ddb7ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "container-max": "1200px",
+                      "unit": "8px",
+                      "section-desktop": "112px",
+                      "header-h": "80px",
+                      "section-mobile": "72px"
+              },
+              "fontFamily": {
+                      "badge-caps": ["Plus Jakarta Sans"],
+                      "headline-md-mobile": ["Outfit"],
+                      "headline-md": ["Outfit"],
+                      "display-lg": ["Outfit"],
+                      "display-lg-mobile": ["Outfit"],
+                      "body-base": ["Plus Jakarta Sans"],
+                      "headline-sm": ["Outfit"],
+                      "label-caps": ["Outfit"],
+                      "body-bold": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "badge-caps": ["13px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-md-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "headline-md": ["40px", {"lineHeight": "50px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "display-lg": ["52px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-base": ["16px", {"lineHeight": "25.6px", "fontWeight": "400"}],
+                      "headline-sm": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-caps": ["13px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                      "body-bold": ["16px", {"lineHeight": "25.6px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="antialiased selection:bg-primary selection:text-on-primary">
+<div class="scroll-progress" id="scrollBar"></div>
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full h-[80px] bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm flex justify-between items-center px-6 z-50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="hub">hub</span>
+<h1 class="font-headline-md-mobile text-headline-md-mobile font-extrabold text-primary dark:text-primary tracking-tight">NextHub Nexus</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors px-4 py-2 rounded-lg font-label-caps text-label-caps" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors px-4 py-2 rounded-lg font-label-caps text-label-caps" href="#">Explore</a>
+<a class="text-primary bg-primary/10 transition-colors px-4 py-2 rounded-lg font-label-caps text-label-caps" href="#">Alerts</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors px-4 py-2 rounded-lg font-label-caps text-label-caps" href="#">Profile</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary p-2 rounded-full transition-colors active:scale-95" data-icon="settings">settings</button>
+<div class="w-10 h-10 rounded-full border border-primary/30 overflow-hidden ring-2 ring-primary/10">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a high-tech software engineer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE06Ga-2hHPnU8kpPuB2NMcDd-z1kJBtapI7FjslXsI-AOjfXdh4gkboveNgSOW34Mz0OCn7hhEIISY5nXCcuxHeIA4_xyf1ykXmlMlbQMe3NErNJlGGIaxU2nffd1xoJbas9E4sZ-eYw-B_ofkOZMCOWTR5rDSELVxgQB4JqR8ozQIttinDHh5h0Mln_dMHu8hYLxvQrb91dNiMGKdS5lDmP30PHfMIUcwreXzL5kv--qEx4zNNew9g"/>
+</div>
+</div>
+</header>
+<main class="pt-[100px] pb-[120px] px-6 max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Pane: Categories & Filter -->
+<aside class="lg:col-span-3 space-y-6">
+<div class="glass-panel rounded-2xl p-6 cyber-border">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-4">Feed Settings</h2>
+<div class="space-y-2">
+<button class="w-full flex items-center justify-between p-3 rounded-xl bg-primary/10 text-primary border border-primary/20 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="all_inclusive">all_inclusive</span>
+<span class="font-body-bold text-body-bold">All Activity</span>
+</div>
+<span class="bg-primary text-on-primary text-[10px] font-extrabold px-2 py-0.5 rounded-full">24</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-xl text-on-surface-variant hover:bg-primary/5 hover:text-primary transition-all group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined transition-colors" data-icon="update">update</span>
+<span class="font-body-base text-body-base">System Updates</span>
+</div>
+<span class="text-xs opacity-50 group-hover:opacity-100 transition-opacity">3</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-xl text-on-surface-variant hover:bg-secondary/5 hover:text-secondary transition-all group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined transition-colors" data-icon="favorite">favorite</span>
+<span class="font-body-base text-body-base">Social Likes</span>
+</div>
+<span class="text-xs opacity-50 group-hover:opacity-100 transition-opacity">12</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-xl text-on-surface-variant hover:bg-tertiary/5 hover:text-tertiary transition-all group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined transition-colors" data-icon="security">security</span>
+<span class="font-body-base text-body-base">Access Logs</span>
+</div>
+<span class="text-xs opacity-50 group-hover:opacity-100 transition-opacity">9</span>
+</button>
+</div>
+</div>
+<div class="glass-panel rounded-2xl p-6 cyber-border overflow-hidden relative group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-tertiary/10 opacity-30"></div>
+<div class="relative z-10">
+<p class="font-label-caps text-label-caps text-tertiary mb-2 uppercase tracking-widest">Network Status</p>
+<div class="flex items-end gap-1.5 h-12 mb-4">
+<div class="w-2.5 h-[60%] bg-primary/60 rounded-t-sm animate-[pulse_2s_infinite]"></div>
+<div class="w-2.5 h-[80%] bg-tertiary/60 rounded-t-sm animate-[pulse_2.2s_infinite]"></div>
+<div class="w-2.5 h-[40%] bg-primary/60 rounded-t-sm animate-[pulse_1.8s_infinite]"></div>
+<div class="w-2.5 h-[90%] bg-tertiary/60 rounded-t-sm animate-[pulse_2.5s_infinite]"></div>
+<div class="w-2.5 h-[70%] bg-primary/60 rounded-t-sm animate-[pulse_2s_infinite]"></div>
+</div>
+<p class="font-body-base text-body-base text-on-surface-variant text-xs">Latency: <span class="text-tertiary font-bold">12ms</span></p>
+</div>
+</div>
+</aside>
+<!-- Main Feed -->
+<section class="lg:col-span-9 space-y-12">
+<!-- Today Section -->
+<div>
+<div class="flex items-center gap-4 mb-6">
+<h2 class="font-headline-sm text-headline-sm text-white">Today</h2>
+<div class="h-px flex-grow bg-white/10"></div>
+<span class="font-label-caps text-label-caps text-primary">4 NEW</span>
+</div>
+<div class="space-y-4">
+<!-- System Update Notification -->
+<div class="notification-card glass-panel rounded-2xl p-5 cyber-border transition-all flex gap-5 group">
+<div class="w-12 h-12 rounded-xl bg-tertiary/10 flex items-center justify-center border border-tertiary/30 shrink-0">
+<span class="material-symbols-outlined text-tertiary glow-pulse" data-icon="bolt">bolt</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-body-bold text-body-bold text-white mb-1">Critical Core Update Available</h3>
+<span class="font-label-caps text-[10px] text-tertiary tracking-wider">2 MIN AGO</span>
+</div>
+<p class="font-body-base text-body-base text-on-surface-variant text-sm">Kernel version 2.4.9 is ready for deployment. This update patches 3 security vulnerabilities and optimizes data pipeline throughput.</p>
+<div class="mt-4 flex gap-3">
+<button class="bg-tertiary text-on-tertiary font-label-caps text-[11px] px-5 py-2 rounded-lg hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-tertiary/20">UPDATE NOW</button>
+<button class="border border-white/10 font-label-caps text-[11px] px-5 py-2 rounded-lg hover:bg-white/5 transition-all">DISMISS</button>
+</div>
+</div>
+</div>
+<!-- Access Log Notification -->
+<div class="notification-card glass-panel rounded-2xl p-5 cyber-border transition-all flex gap-5">
+<div class="w-12 h-12 rounded-xl bg-error/10 flex items-center justify-center border border-error/30 shrink-0">
+<span class="material-symbols-outlined text-error" data-icon="lock_open">lock_open</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-body-bold text-body-bold text-white mb-1">New Login Detected</h3>
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-wider">45 MIN AGO</span>
+</div>
+<p class="font-body-base text-body-base text-on-surface-variant text-sm">A new login was detected from <span class="text-error font-mono px-1.5 py-0.5 bg-error/10 rounded">IP: 192.168.1.104</span> (Tokyo, JP) using Firefox on Linux.</p>
+<div class="mt-3 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse shadow-[0_0_8px_rgba(255,180,171,0.6)]"></span>
+<span class="text-xs text-error font-body-bold uppercase tracking-wide">Flagged for verification</span>
+</div>
+</div>
+</div>
+<!-- Social Notification (Like) -->
+<div class="notification-card glass-panel rounded-2xl p-5 cyber-border transition-all flex gap-5">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center border border-secondary/30 shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-body-bold text-body-bold text-white mb-1">Social Synergy Surge</h3>
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-wider">2 HOURS AGO</span>
+</div>
+<p class="font-body-base text-body-base text-on-surface-variant text-sm">Your technical brief "Next-Gen Shaders" received <span class="text-secondary font-bold">15 new reactions</span> and 4 shares in the community.</p>
+<div class="mt-4 flex -space-x-3 overflow-hidden">
+<img class="inline-block h-8 w-8 rounded-full ring-2 ring-surface object-cover" data-alt="Futuristic avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDubK19zqhMM20hR7Lun4X8xAnkmKn6TBv_E6YHbb9YdPETSwxKdB_KQ3pXzfix-nflOd_3gr59Qfq_PGxgfsfK7L11b25awJKuBeqhmwi4b4wqH4giKR8AC25rOEwS2Nn-9ZWMpMLVQ3D-u5UK8kRTVRhg04zcMIAX5KcHduQ0vJHkPQJ2ioUfiMPMqa-urS3KhazrHOLUBjqZKPd3sCqNgBQ01ThP0LersUpxgKDiB_ubwD9TpUjAwA"/>
+<img class="inline-block h-8 w-8 rounded-full ring-2 ring-surface object-cover" data-alt="Digital artist" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1_wDHqPbENmXhfvzNw9mBYwEhlw-V4fVRlUt-OeF7UFBi8ctHB_zju_V6rc64B6LTs8ZkZb-UBC3shJz7TXpXLH3hJQ_KyYB6o1QSSuzU0Pr-F3gclJCIUF5s7x4A6wlcFsb_woe-f3Fe20prmzxZvm-NKZ7Ylpmt-jq2TDjN3JEIKobVpIxeBAcJR_Uy61PdAbKqjm2GZ-SDSi28eHu6Bpbe8elxrj_meqbkBPMQt5q2ILe6-RI2GQ"/>
+<img class="inline-block h-8 w-8 rounded-full ring-2 ring-surface object-cover" data-alt="Robotic head" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwTBnzYDPArR8K3m9WZ2nDl6Lq8rYVH2WhRPLVjqCLA9acEl3H-J_3Z2SLgAcFyN0ZqStCMSkvqyiuoLbCbhiYhA7f_vfV2c5ywBK9yMBRtomlU3MHmX5z9QlE37muq22pJw-lIIKOvUTc8WyGexxq8MLU4Jjpe1gn8xJ6guH6h9j2zWBCV5D3SeDmB57Ip_giDONGGXiVWa00eQTmScHDuNAYgnB_eVBotxJV0ACu7d8zw6e59wRYPg"/>
+<div class="h-8 w-8 rounded-full bg-surface-container-high ring-2 ring-surface flex items-center justify-center text-[10px] font-bold text-secondary">+12</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Earlier Section -->
+<div>
+<div class="flex items-center gap-4 mb-6">
+<h2 class="font-headline-sm text-headline-sm text-white/30">Earlier</h2>
+<div class="h-px flex-grow bg-white/5"></div>
+</div>
+<div class="space-y-4">
+<!-- Generic Alert -->
+<div class="notification-card glass-panel rounded-2xl p-5 cyber-border transition-all flex gap-5 opacity-60 hover:opacity-100">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 shrink-0">
+<span class="material-symbols-outlined text-primary/70" data-icon="cloud_done">cloud_done</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-body-bold text-body-bold text-white/80 mb-1">Data Backup Success</h3>
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-wider">YESTERDAY</span>
+</div>
+<p class="font-body-base text-body-base text-on-surface-variant/70 text-sm">Automated backup of Nexus-Delta node completed successfully. 4.2TB archived to cold storage.</p>
+</div>
+</div>
+<!-- Generic Alert 2 -->
+<div class="notification-card glass-panel rounded-2xl p-5 cyber-border transition-all flex gap-5 opacity-60 hover:opacity-100">
+<div class="w-12 h-12 rounded-xl bg-on-surface-variant/10 flex items-center justify-center border border-on-surface-variant/20 shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant/70" data-icon="mail">mail</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-body-bold text-body-bold text-white/80 mb-1">Weekly Digest Ready</h3>
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-wider">2 DAYS AGO</span>
+</div>
+<p class="font-body-base text-body-base text-on-surface-variant/70 text-sm">Your weekly summary of system performance and community engagement is now available in your inbox.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Navigation Shell (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container/90 dark:bg-surface-container/90 backdrop-blur-xl border-t border-white/5 shadow-2xl rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-label-caps text-[10px] mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary/20 text-primary rounded-xl px-4 py-1.5 active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="notifications" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="font-label-caps text-[10px] mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-[10px] mt-1">Profile</span>
+</a>
+</nav>
+<!-- Floating Action Button Contextual -->
+<button class="fixed right-8 bottom-24 md:bottom-8 w-14 h-14 bg-gradient-to-tr from-primary to-tertiary rounded-full shadow-2xl shadow-primary/30 flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40 group">
+<span class="material-symbols-outlined text-on-primary-fixed text-3xl transition-transform group-hover:rotate-12" data-icon="edit">edit</span>
+<div class="absolute -top-1 -right-1 w-4 h-4 bg-error rounded-full border-2 border-background"></div>
+</button>
+<script>
+    // Scroll Progress Script
+    window.onscroll = function() {
+        let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        let scrolled = (winScroll / height) * 100;
+        document.getElementById("scrollBar").style.width = scrolled + "%";
+    };
+
+    // Micro-interactions for notification cards
+    document.querySelectorAll('.notification-card').forEach(card => {
+        card.addEventListener('mousedown', () => {
+            card.style.transform = 'scale(0.98)';
+        });
+        card.addEventListener('mouseup', () => {
+            card.style.transform = 'translateY(-2px) scale(1)';
+        });
+    });
+</script>
+</body></html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NextHub Nexus | Developer Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#009eb9",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed": "#acedff",
+                    "on-primary-fixed": "#07006c",
+                    "on-tertiary-container": "#002f38",
+                    "secondary-fixed": "#f0dbff",
+                    "on-surface": "#e3e1e9",
+                    "inverse-surface": "#e3e1e9",
+                    "outline": "#908fa0",
+                    "on-tertiary": "#003640",
+                    "on-secondary": "#490080",
+                    "tertiary": "#4cd7f6",
+                    "on-secondary-fixed": "#2c0051",
+                    "outline-variant": "#464554",
+                    "primary": "#6366f1",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "surface-tint": "#6366f1",
+                    "primary-container": "#6366f1",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-container-high": "#292a2f",
+                    "inverse-primary": "#494bd6",
+                    "surface-bright": "#38393f",
+                    "on-tertiary-fixed": "#001f26",
+                    "on-error": "#690005",
+                    "background": "#121318",
+                    "on-background": "#e3e1e9",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#34343a",
+                    "surface-dim": "#121318",
+                    "secondary": "#ddb7ff",
+                    "on-surface-variant": "#c7c4d7",
+                    "on-tertiary-fixed-variant": "#004e5c",
+                    "secondary-container": "#6f00be",
+                    "on-primary-container": "#ffffff",
+                    "surface-variant": "#34343a",
+                    "surface-container": "#1e1f25",
+                    "inverse-on-surface": "#2f3036",
+                    "surface-container-lowest": "#0d0e13",
+                    "surface-container-low": "#1a1b21",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed-dim": "#4cd7f6",
+                    "surface": "#121318",
+                    "on-secondary-container": "#d6a9ff",
+                    "primary-fixed": "#e1e0ff",
+                    "secondary-fixed-dim": "#ddb7ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-max": "1200px",
+                    "unit": "8px",
+                    "section-desktop": "112px",
+                    "header-h": "80px",
+                    "section-mobile": "72px"
+            },
+            "fontFamily": {
+                    "badge-caps": ["Plus Jakarta Sans"],
+                    "headline-md-mobile": ["Outfit"],
+                    "headline-md": ["Outfit"],
+                    "display-lg": ["Outfit"],
+                    "display-lg-mobile": ["Outfit"],
+                    "body-base": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Outfit"],
+                    "label-caps": ["Outfit"],
+                    "body-bold": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "badge-caps": ["13px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-md": ["40px", {"lineHeight": "50px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg": ["52px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-base": ["16px", {"lineHeight": "25.6px", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["13px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "body-bold": ["16px", {"lineHeight": "25.6px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #090a0f;
+            color: #e3e1e9;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(16, 18, 26, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .glow-text-primary {
+            text-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+        }
+        .skill-tag {
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+        }
+        .skill-tag:hover {
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+            transform: translateY(-2px);
+        }
+        .activity-line {
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #6366f1, transparent);
+        }
+        .nebula-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(60px);
+        }
+        .nebula-top-right { top: -200px; right: -200px; }
+        .nebula-bottom-left { bottom: -200px; left: -200px; }
+    </style>
+</head>
+<body class="font-body-base antialiased">
+<!-- Background Decoration -->
+<div class="nebula-glow nebula-top-right"></div>
+<div class="nebula-glow nebula-bottom-left"></div>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full h-[80px] bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm z-50 flex justify-between items-center px-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="hub">hub</span>
+<h1 class="font-headline-md-mobile text-headline-md-mobile font-extrabold text-primary tracking-tight">NextHub Nexus</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps uppercase" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps uppercase" href="#">Explore</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps uppercase" href="#">Alerts</a>
+<a class="text-primary font-label-caps text-label-caps uppercase border-b-2 border-primary pb-1" href="#">Profile</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-2 rounded-full transition-colors active:scale-95" data-icon="settings">settings</button>
+<div class="w-10 h-10 rounded-full border border-primary/30 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional close-up headshot of a software developer with a futuristic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqdXAYbXFm1At3BebtSQWYlMJ5lI1aKQH0N5UJH-yPP2npZaU4r6QO16LUD0NU_JJ06SQfaXPjgkOLAc-mBwaFqAAfGxCgtaD_eL4H86p0tStPKkjIYPoqyRI78D8slIefO6GJNP7YhAZFMlVRrhlIpaQSqSo1LqXrZ7NeMqFKZAh_PcdUtdGXNgMcJ6X3BTGRJtjg0AEpr4B9r5il7JMtLj4uLQzHHOUxRrEYFf-t4eNThl59jwJ6mg"/>
+</div>
+</div>
+</header>
+<main class="pt-[80px] max-w-container-max mx-auto px-6 pb-20">
+<!-- Hero Profile Section -->
+<section class="mt-12 mb-12">
+<div class="glass-panel rounded-3xl p-8 md:p-12 relative overflow-hidden">
+<div class="relative z-10 flex flex-col md:flex-row items-center md:items-end gap-8">
+<div class="relative group">
+<div class="w-32 h-32 md:w-48 md:h-48 rounded-2xl border-2 border-primary/50 overflow-hidden shadow-2xl rotate-3 transition-transform hover:rotate-0 duration-500">
+<img class="w-full h-full object-cover" data-alt="A highly detailed close-up portrait of a tech professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5acz1drri2EFRFOealtBUiVBjFaEoNslK_dItHzTF0xUNg1-N9E1E-20qrynBO088zOVFSil7r1yd6EhZ1yn8afplV5QVJQjWPa5Y5lKVELa3DC9MZqKiMG8S1V7BlVMGXiqmlzIvsaylS82O0c6P4PmD9871Dsei9WTU6A0jUDGb9esKisLWbC9C4kBanIAksmQo-pOwx4_dJUKQWO9Q0Q0ACkGOY2amHloV-uIy1nhcg5h1ZSc_UQ"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-primary text-on-primary w-10 h-10 flex items-center justify-center rounded-lg shadow-lg">
+<span class="material-symbols-outlined" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-grow text-center md:text-left">
+<div class="flex flex-col md:flex-row md:items-center gap-4 mb-2">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg glow-text-primary">Kaelen Vance</h2>
+<div class="flex gap-2 justify-center md:justify-start">
+<span class="bg-primary/20 text-primary px-3 py-1 rounded-full text-badge-caps font-badge-caps border border-primary/50">LEVEL 72</span>
+<span class="bg-tertiary-container/30 text-on-tertiary-container px-3 py-1 rounded-full text-badge-caps font-badge-caps border border-tertiary-container/50 uppercase">Nexus Architect</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-base max-w-2xl">Building resilient distributed systems at the intersection of infrastructure and innovation. Senior Systems Engineer focusing on Rust, cloud-native architectures, and decentralized networks.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-xl font-body-bold hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)]">Edit Profile</button>
+<button class="glass-panel text-on-surface px-4 py-3 rounded-xl hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined align-middle" data-icon="share">share</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Skills & Stats -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Skillset Card -->
+<div class="glass-panel rounded-2xl p-6">
+<h3 class="font-headline-sm text-headline-sm mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+                        Core Stack
+                    </h3>
+<div class="flex flex-wrap gap-3">
+<span class="skill-tag px-4 py-2 rounded-lg text-on-surface font-body-bold">Rust</span>
+<span class="skill-tag px-4 py-2 rounded-lg text-on-surface font-body-bold">Kubernetes</span>
+<span class="skill-tag px-4 py-2 rounded-lg text-on-surface font-body-bold">TypeScript</span>
+<span class="skill-tag px-4 py-2 rounded-lg text-on-surface font-body-bold">GoLang</span>
+<span class="skill-tag px-4 py-2 rounded-lg text-on-surface font-body-bold">Terraform</span>
+<span class="skill-tag px-4 py-2 rounded-lg text-on-surface font-body-bold">PostgreSQL</span>
+<span class="skill-tag px-4 py-2 rounded-lg text-on-surface font-body-bold">Docker</span>
+</div>
+</div>
+<!-- Metrics Card -->
+<div class="glass-panel rounded-2xl p-6">
+<h3 class="font-headline-sm text-headline-sm mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="query_stats">query_stats</span>
+                        Nexus Impact
+                    </h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-on-surface-variant font-label-caps text-label-caps">CODE CONTRIBUTIONS</span>
+<span class="text-primary font-body-bold">2.4k</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-tertiary w-[85%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-on-surface-variant font-label-caps text-label-caps">SOLUTIONS VERIFIED</span>
+<span class="text-tertiary font-body-bold">142</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-tertiary to-primary w-[65%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-on-surface-variant font-label-caps text-label-caps">COMMUNITY REPUTATION</span>
+<span class="text-primary font-body-bold">9.8k</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary via-tertiary to-primary w-[92%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Badges Card -->
+<div class="glass-panel rounded-2xl p-6">
+<h3 class="font-headline-sm text-headline-sm mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="military_tech">military_tech</span>
+                        Achievements
+                    </h3>
+<div class="grid grid-cols-4 gap-4">
+<div class="aspect-square bg-surface-container-high rounded-xl flex items-center justify-center hover:bg-primary/20 transition-colors group cursor-help" title="Top 1% Contributor 2024">
+<span class="material-symbols-outlined text-3xl text-primary opacity-60 group-hover:opacity-100 transition-opacity" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div class="aspect-square bg-surface-container-high rounded-xl flex items-center justify-center hover:bg-tertiary/20 transition-colors group cursor-help" title="Rust Guru">
+<span class="material-symbols-outlined text-3xl text-tertiary opacity-60 group-hover:opacity-100 transition-opacity" data-icon="cognition" style="font-variation-settings: 'FILL' 1;">cognition</span>
+</div>
+<div class="aspect-square bg-surface-container-high rounded-xl flex items-center justify-center hover:bg-primary/20 transition-colors group cursor-help" title="Open Source Advocate">
+<span class="material-symbols-outlined text-3xl text-primary opacity-60 group-hover:opacity-100 transition-opacity" data-icon="diversity_3" style="font-variation-settings: 'FILL' 1;">diversity_3</span>
+</div>
+<div class="aspect-square bg-surface-container-high rounded-xl flex items-center justify-center hover:bg-tertiary/20 transition-colors group cursor-help" title="Bug Bounty Hunter">
+<span class="material-symbols-outlined text-3xl text-tertiary opacity-60 group-hover:opacity-100 transition-opacity" data-icon="bug_report" style="font-variation-settings: 'FILL' 1;">bug_report</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Bento Grid Activity Feed -->
+<div class="lg:col-span-8 space-y-8">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Neural Activity Feed</h3>
+<div class="flex gap-2">
+<button class="bg-surface-container px-4 py-2 rounded-lg text-label-caps font-label-caps text-primary border border-primary/20">All Activity</button>
+<button class="hover:bg-surface-container px-4 py-2 rounded-lg text-label-caps font-label-caps text-on-surface-variant transition-colors">Commits</button>
+<button class="hover:bg-surface-container px-4 py-2 rounded-lg text-label-caps font-label-caps text-on-surface-variant transition-colors">Forum</button>
+</div>
+</div>
+<div class="relative space-y-6 pl-10">
+<div class="activity-line"></div>
+<!-- Commit Activity -->
+<div class="relative">
+<div class="absolute -left-10 top-0 w-10 h-10 bg-primary flex items-center justify-center rounded-full z-10 border-4 border-background shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-xl" data-icon="account_tree">account_tree</span>
+</div>
+<div class="glass-panel rounded-2xl p-6 hover:translate-x-2 transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-body-bold text-lg text-primary">Pushed 12 commits to 'nexus-core-runtime'</h4>
+<p class="text-on-surface-variant text-sm">2 hours ago • Repository: <span class="text-tertiary hover:underline cursor-pointer">nexthub/core-engine</span></p>
+</div>
+<span class="bg-primary/10 text-primary px-3 py-1 rounded text-xs font-badge-caps">GIT_PUSH</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-white/5 font-mono text-sm space-y-2 text-on-surface-variant">
+<div class="flex items-center gap-2"><span class="text-primary opacity-50">feat:</span> Refactor async message bus for ultra-low latency</div>
+<div class="flex items-center gap-2"><span class="text-primary opacity-50">fix:</span> Correct memory leak in WebSocket connection pool</div>
+</div>
+</div>
+</div>
+<!-- Forum Response -->
+<div class="relative">
+<div class="absolute -left-10 top-0 w-10 h-10 bg-tertiary-container flex items-center justify-center rounded-full z-10 border-4 border-background shadow-lg shadow-tertiary-container/20">
+<span class="material-symbols-outlined text-white text-xl" data-icon="forum">forum</span>
+</div>
+<div class="glass-panel rounded-2xl p-6 hover:translate-x-2 transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-body-bold text-lg text-tertiary">Accepted Answer in 'Optimizing K8s Sidecars'</h4>
+<p class="text-on-surface-variant text-sm">5 hours ago • Forum: <span class="text-primary hover:underline cursor-pointer">Nexus Dev Community</span></p>
+</div>
+<span class="bg-tertiary-container/10 text-tertiary px-3 py-1 rounded text-xs font-badge-caps">COMMUNITY_WIN</span>
+</div>
+<p class="text-on-surface-variant italic border-l-2 border-tertiary/30 pl-4 py-1">"The bottleneck you're seeing isn't CPU throttling, but the default conntrack limits in the underlying VPC..."</p>
+<div class="mt-4 flex items-center gap-4">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-sm" data-icon="thumb_up">thumb_up</span>
+<span class="text-xs font-body-bold">42</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-xs font-body-bold">12</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Milestone -->
+<div class="relative">
+<div class="absolute -left-10 top-0 w-10 h-10 bg-primary flex items-center justify-center rounded-full z-10 border-4 border-background shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-xl" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="bg-gradient-to-r from-primary/20 to-transparent border border-primary/20 rounded-2xl p-6 hover:translate-x-2 transition-transform duration-300">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 bg-primary/30 rounded-full flex items-center justify-center border-2 border-primary/40 shrink-0">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="emoji_events">emoji_events</span>
+</div>
+<div>
+<h4 class="font-display-lg-mobile text-display-lg-mobile text-primary">Reached 10,000 Reputation</h4>
+<p class="text-on-surface-variant font-body-base">You've reached the 'Master Architect' tier. New moderation and governance tools unlocked.</p>
+<button class="mt-4 text-primary font-label-caps text-label-caps flex items-center gap-1 hover:gap-2 transition-all">
+                                        VIEW REWARDS <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Contribution Graph Simulation -->
+<div class="relative">
+<div class="absolute -left-10 top-0 w-10 h-10 bg-surface-container flex items-center justify-center rounded-full z-10 border-4 border-background">
+<span class="material-symbols-outlined text-on-surface-variant text-xl" data-icon="calendar_month">calendar_month</span>
+</div>
+<div class="glass-panel rounded-2xl p-6">
+<h4 class="font-body-bold text-on-surface mb-4">Commit Density</h4>
+<div class="grid grid-cols-12 gap-1 h-32">
+<div class="self-end bg-primary/20 h-[30%] rounded-t-sm"></div>
+<div class="self-end bg-primary/40 h-[45%] rounded-t-sm"></div>
+<div class="self-end bg-tertiary/60 h-[80%] rounded-t-sm"></div>
+<div class="self-end bg-primary/30 h-[40%] rounded-t-sm"></div>
+<div class="self-end bg-primary h-[100%] rounded-t-sm shadow-[0_0_15px_rgba(99,102,241,0.4)]"></div>
+<div class="self-end bg-tertiary/50 h-[60%] rounded-t-sm"></div>
+<div class="self-end bg-primary/70 h-[85%] rounded-t-sm"></div>
+<div class="self-end bg-tertiary/40 h-[50%] rounded-t-sm"></div>
+<div class="self-end bg-primary/60 h-[75%] rounded-t-sm"></div>
+<div class="self-end bg-primary/90 h-[95%] rounded-t-sm shadow-[0_0_10px_rgba(99,102,241,0.3)]"></div>
+<div class="self-end bg-tertiary/30 h-[25%] rounded-t-sm"></div>
+<div class="self-end bg-primary/50 h-[55%] rounded-t-sm"></div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] text-on-surface-variant font-label-caps">
+<span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span><span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DEC</span><span>JAN</span><span>FEB</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile only variant) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container/90 backdrop-blur-xl border-t border-white/5 shadow-2xl rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-label-caps text-[10px]">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-label-caps text-[10px]">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-4 py-1.5 active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-caps text-[10px]">Profile</span>
+</a>
+</nav>
+<!-- Floating UI Decoration -->
+<div class="fixed bottom-10 right-10 hidden xl:block">
+<div class="glass-panel p-4 rounded-2xl flex flex-col items-center gap-4 shadow-2xl">
+<div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+<div class="flex flex-col gap-3">
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform" data-icon="terminal">terminal</button>
+<button class="material-symbols-outlined text-tertiary hover:scale-110 transition-transform" data-icon="memory">memory</button>
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform" data-icon="hub">hub</button>
+</div>
+</div>
+</div>
+<script>
+        // Subtle micro-interaction for the profile card
+        const profileCard = document.querySelector('.glass-panel.rounded-3xl');
+        if(profileCard) {
+            profileCard.addEventListener('mousemove', (e) => {
+                const rect = profileCard.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                profileCard.style.setProperty('--mouse-x', `${x}px`);
+                profileCard.style.setProperty('--mouse-y', `${y}px`);
+            });
+        }
+
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateX(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.activity-line + div > div').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateX(-20px)";
+            el.style.transition = "all 0.6s cubic-bezier(0.4, 0, 0.2, 1)";
+            observer.observe(el);
+        });
+    </script>
+</body></html>

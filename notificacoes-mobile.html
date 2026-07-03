@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:wght@200..800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .slab-glass {
+            background: rgba(16, 18, 26, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .nebula-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(105, 0, 179, 0.15) 0%, rgba(9, 10, 15, 0) 70%);
+        }
+        .core-spectrum {
+            background: linear-gradient(135deg, #8083ff 0%, #6f00be 100%);
+        }
+        .typing-dot {
+            width: 4px;
+            height: 4px;
+            background: currentColor;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#464554",
+                        "on-secondary-fixed": "#2c0051",
+                        "on-error": "#690005",
+                        "background": "#121318",
+                        "inverse-surface": "#e3e1e9",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#0d0e13",
+                        "tertiary-fixed": "#acedff",
+                        "tertiary-container": "#009eb9",
+                        "on-tertiary-container": "#002f38",
+                        "tertiary-fixed-dim": "#4cd7f6",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "secondary-container": "#6f00be",
+                        "on-background": "#e3e1e9",
+                        "surface-dim": "#121318",
+                        "primary": "#c0c1ff",
+                        "on-tertiary-fixed": "#001f26",
+                        "on-primary-fixed": "#07006c",
+                        "surface-container-low": "#1a1b21",
+                        "on-secondary": "#490080",
+                        "surface": "#121318",
+                        "inverse-on-surface": "#2f3036",
+                        "primary-container": "#8083ff",
+                        "error-container": "#93000a",
+                        "on-primary": "#1000a9",
+                        "surface-tint": "#c0c1ff",
+                        "surface-bright": "#38393f",
+                        "on-surface-variant": "#c7c4d7",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#e1e0ff",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-variant": "#34343a",
+                        "inverse-primary": "#494bd6",
+                        "surface-container": "#1e1f25",
+                        "tertiary": "#4cd7f6",
+                        "on-primary-container": "#0d0096",
+                        "on-secondary-fixed-variant": "#6900b3",
+                        "surface-container-high": "#292a2f",
+                        "on-secondary-container": "#d6a9ff",
+                        "secondary-fixed": "#f0dbff",
+                        "secondary": "#ddb7ff",
+                        "on-tertiary-fixed-variant": "#004e5c",
+                        "on-tertiary": "#003640",
+                        "on-surface": "#e3e1e9",
+                        "surface-container-highest": "#34343a",
+                        "secondary-fixed-dim": "#ddb7ff",
+                        "outline": "#908fa0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "section-desktop": "112px",
+                        "gutter": "24px",
+                        "container-max": "1200px",
+                        "header-h": "80px",
+                        "section-mobile": "72px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Outfit"],
+                        "display-lg": ["Outfit"],
+                        "body-base": ["Plus Jakarta Sans"],
+                        "label-caps": ["Outfit"],
+                        "headline-sm": ["Outfit"],
+                        "display-lg-mobile": ["Outfit"],
+                        "badge-caps": ["Plus Jakarta Sans"],
+                        "headline-md-mobile": ["Outfit"],
+                        "body-bold": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["40px", {"lineHeight": "50px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "display-lg": ["52px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-base": ["16px", {"lineHeight": "25.6px", "fontWeight": "400"}],
+                        "label-caps": ["13px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "badge-caps": ["13px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-bold": ["16px", {"lineHeight": "25.6px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-base overflow-x-hidden min-h-screen">
+<!-- Global Background Effect -->
+<div class="fixed inset-0 pointer-events-none z-0">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] nebula-glow opacity-30"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] nebula-glow opacity-20"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full h-[80px] bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm flex justify-between items-center px-6 z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">hub</span>
+<h1 class="font-headline-md-mobile text-headline-md-mobile font-extrabold text-primary dark:text-primary tracking-tight">NextHub Nexus</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 transition-colors p-2 rounded-full active:scale-95 transition-transform duration-200">settings</button>
+</div>
+</header>
+<main class="relative z-10 pt-[100px] pb-24 px-6 max-w-[1200px] mx-auto">
+<!-- Header & Toggle Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h2 class="font-headline-md-mobile md:font-headline-md text-headline-md-mobile md:text-headline-md text-on-surface mb-2">Central de Alertas</h2>
+<p class="text-on-surface-variant font-body-base max-w-lg">Mantenha-se atualizado com as interações mais importantes e mudanças no sistema em tempo real.</p>
+</div>
+<div class="slab-glass p-4 rounded-xl flex items-center justify-between min-w-[280px]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+<span class="font-body-bold text-on-surface">Notificações Push</span>
+</div>
+<!-- Custom Toggle -->
+<button class="w-11 h-6 bg-surface-container-highest rounded-full p-0.5 transition-colors duration-300 relative focus:outline-none focus:ring-2 focus:ring-primary/50" onclick="this.classList.toggle('bg-primary'); this.querySelector('div').classList.toggle('translate-x-5')">
+<div class="w-5 h-5 bg-white rounded-full shadow-md transition-transform duration-300 translate-x-0"></div>
+</button>
+</div>
+</div>
+<!-- Notification List -->
+<div class="space-y-12">
+<!-- TODAY GROUP -->
+<section>
+<div class="flex items-center gap-4 mb-6">
+<h3 class="font-label-caps text-label-caps text-primary tracking-widest">Hoje</h3>
+<div class="h-[1px] flex-grow bg-white/5"></div>
+</div>
+<div class="grid gap-4">
+<!-- Project Like Card -->
+<div class="slab-glass p-5 rounded-2xl flex gap-5 items-start hover:bg-white/[0.04] transition-all cursor-pointer group border-l-4 border-l-primary-container">
+<div class="w-12 h-12 rounded-xl core-spectrum flex items-center justify-center shrink-0 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h4 class="font-body-bold text-on-surface group-hover:text-primary transition-colors">Alguém curtiu seu projeto</h4>
+<span class="text-xs text-on-surface-variant font-label-caps">14:30</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1">O seu repositório "Neural-Flow-UI" recebeu um novo destaque de um desenvolvedor sênior.</p>
+<div class="flex gap-2 mt-4">
+<div class="w-8 h-8 rounded-full border border-white/10" data-alt="A close-up portrait of a professional developer in a dimly lit studio setting with soft purple rim lighting, reflecting a high-tech modern aesthetic. The subject is wearing a sleek dark hoodie and looking directly into the lens with a focused and creative expression. The background is a blurred digital interface with neon violet and blue hues." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCxvjBTU2HlC1RN1A2z3yh-qP6KjMf7Jicjj82-hwXDmd49kA4L1sanoguwXuoZ2-R-zbSGINx2jkGsAwfpPDEQx4MeF8lm6vXobWcPpkTbG26ayIRczKrMt8Q-I39qxmWmzCfbQi45wPRA6ibDYBmRuvgK4BdtDaTdmr-BVeI0AtGfr6524sYI0zAyeyVpuvSfemlEi8huILc0rh_q5yXogJkCieKQtgy9KhGfqpRnAmTgtk1Xj54GmQ')"></div>
+<div class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center bg-surface-container text-[10px] font-bold text-on-surface-variant">+3</div>
+</div>
+</div>
+<div class="w-2 h-2 rounded-full bg-primary-container mt-2"></div>
+</div>
+<!-- Connection Invite Card -->
+<div class="slab-glass p-5 rounded-2xl flex gap-5 items-start hover:bg-white/[0.04] transition-all cursor-pointer group border-l-4 border-l-tertiary">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/20 flex items-center justify-center shrink-0 border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">person_add</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h4 class="font-body-bold text-on-surface group-hover:text-tertiary transition-colors">Novo convite de conexão</h4>
+<span class="text-xs text-on-surface-variant font-label-caps">09:15</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1">Marco Aurélio, Engenheiro de IA na GlobalTech, enviou uma solicitação para conectar.</p>
+<div class="flex gap-3 mt-4">
+<button class="px-4 py-1.5 rounded-lg bg-tertiary text-on-tertiary font-badge-caps text-xs hover:brightness-110 active:scale-95 transition-all">Aceitar</button>
+<button class="px-4 py-1.5 rounded-lg border border-white/10 text-on-surface-variant font-badge-caps text-xs hover:bg-white/5 transition-all">Recusar</button>
+</div>
+</div>
+<div class="w-2 h-2 rounded-full bg-tertiary mt-2"></div>
+</div>
+</div>
+</section>
+<!-- PREVIOUS GROUP -->
+<section>
+<div class="flex items-center gap-4 mb-6">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant tracking-widest">Anterior</h3>
+<div class="h-[1px] flex-grow bg-white/5"></div>
+</div>
+<div class="grid gap-4 opacity-80">
+<!-- System Update Card -->
+<div class="slab-glass p-5 rounded-2xl flex gap-5 items-start hover:bg-white/[0.04] transition-all cursor-pointer group">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0 border border-white/5">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">update</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h4 class="font-body-bold text-on-surface group-hover:text-secondary transition-colors">Atualização de sistema</h4>
+<span class="text-xs text-on-surface-variant font-label-caps">Ontem</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1">A versão 2.4.0 do Nexus Engine já está disponível. Confira as novas ferramentas de análise preditiva.</p>
+</div>
+</div>
+<!-- Security Alert Card -->
+<div class="slab-glass p-5 rounded-2xl flex gap-5 items-start hover:bg-white/[0.04] transition-all cursor-pointer group">
+<div class="w-12 h-12 rounded-xl bg-error-container/10 flex items-center justify-center shrink-0 border border-error/20">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h4 class="font-body-bold text-on-surface group-hover:text-error transition-colors">Acesso detectado</h4>
+<span class="text-xs text-on-surface-variant font-label-caps">2 dias atrás</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1">Um novo login foi realizado em um dispositivo MacOS em São Paulo, Brasil.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Empty State Mockup (Hidden logic) -->
+<div class="hidden flex flex-col items-center justify-center py-20 text-center" id="empty-state">
+<div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-6 relative">
+<span class="material-symbols-outlined text-on-surface-variant text-5xl">notifications_off</span>
+<div class="absolute -top-1 -right-1 w-6 h-6 bg-error rounded-full flex items-center justify-center text-[10px] text-on-error font-bold">!</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Tudo limpo por aqui</h4>
+<p class="text-on-surface-variant mt-2">Você não tem novas notificações no momento.</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-low/90 dark:bg-surface-container-low/90 backdrop-blur-xl rounded-t-xl border-t border-white/5 shadow-2xl md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:text-primary transition-all active:scale-90 cubic-bezier(0.4, 0, 0.2, 1)" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:text-primary transition-all active:scale-90 cubic-bezier(0.4, 0, 0.2, 1)" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-label-caps text-[10px] mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1.5 active:scale-90 transition-all cubic-bezier(0.4, 0, 0.2, 1)" href="#">
+<span class="material-symbols-outlined" data-icon="notifications" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="font-label-caps text-[10px] mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:text-primary transition-all active:scale-90 cubic-bezier(0.4, 0, 0.2, 1)" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-[10px] mt-1">Profile</span>
+</a>
+</nav>
+<!-- Desktop Sidebar/Nav Mockup -->
+<div class="hidden md:flex fixed left-0 top-[80px] bottom-0 w-20 flex-col items-center py-8 gap-8 border-r border-white/5 slab-glass z-40">
+<div class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-white/10 transition-all cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-secondary-container flex items-center justify-center text-on-secondary-container shadow-lg shadow-secondary/20 cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-white/10 transition-all cursor-pointer">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-white/10 transition-all cursor-pointer">
+<span class="material-symbols-outlined">group</span>
+</div>
+<div class="mt-auto w-12 h-12 rounded-full border border-primary/20 p-0.5">
+<div class="w-full h-full rounded-full bg-cover bg-center" data-alt="A professional business avatar for a female software architect, styled with futuristic aesthetics. She has a confident look, wearing smart-casual clothing with subtle electronic hardware accents. The background is a clean, dark technological environment with soft blue glowing accents and a shallow depth of field." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAJV8wkxs4qHvw82G6fsfnDe8heT7nNl-rbh00jPH1-sTMc7XGrsJjKQ6cd3CqxSpVWahkPtpJAyYC3px75EEW3bxLg7vVId0_Tn3rfuznOWfWllMC1wUxvu38fP0HviAOJUbz-J4Jw3tnwapO5UMVTaU3laYL7iFLegcTfmCk29I9RuYmGG0tH78F4109TqpPhCOzrJx-Bqgv589gHvcOk680ujDuithdBMyGg1aWBzTEMvlMdOFbOHQ')"></div>
+</div>
+</div>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('.slab-glass').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.boxShadow = '0 10px 30px -10px rgba(105, 0, 179, 0.2)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = 'none';
+            });
+        });
+
+        // Simulating mark all as read
+        const appBarAction = document.querySelector('header button');
+        appBarAction.addEventListener('click', () => {
+            document.querySelectorAll('.bg-primary-container.w-2, .bg-tertiary.w-2').forEach(dot => {
+                dot.style.opacity = '0';
+                setTimeout(() => dot.remove(), 300);
+            });
+        });
+    </script>
+</body></html>
